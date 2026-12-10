@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.2.0]
+
 ### Added
 - **CDS-level count matrix from featureCounts, for translation-efficiency (TE) calculations with RIBOLD:** new `featurecounts_cds` rule (per sample, `docker://seqinfomics/featurecounts:2.0.6`, the image RIBOLD already uses) counts reads over CDS features (`-t CDS -g gene_id`), with `-s` set per sample from `sample_strandedness.tsv` and paired-end samples counted as fragments; `aggregate_cds_counts` merges them into `counts/cds_counts_matrix.tsv` (+ `cds_counts_matrix.featureCounts_summary.tsv`). The matrix has the same `gene_id` + one-column-per-sample layout and the same counting settings as RIBOLD's `ribold_cds_counts.tsv`, so RNA-seq and Ribo-seq CDS counts join on `gene_id`. A new `build_cds_gtf` rule writes `ref/ref.cds.gtf`, copying each exon of additive/viral genes whose GTF has no CDS rows as a CDS row (RIBOLD's convention) so those genes are counted too; `ref.fixed.gtf` itself is untouched. Controlled by a new `featurecounts_cds:` config block (`run`, `feature_type`, `attribute_type`, `extra_args`) and a new `containers.featurecounts` entry. The STAR `ReadsPerGene` matrix (`counts_matrix.tsv`) is unchanged and still feeds normalization/DEG. Existing work directories whose `config.yaml` has no `featurecounts_cds:` block skip the step; to enable it there, add the block and the `featurecounts` container line from `config/config.yaml`.
 
